@@ -1,0 +1,3589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thesis &amp; Analysis Desk — Proposals, Theses &amp; Statistical Advisory</title>
+  <meta
+    name="description"
+    content="Independent academic research and statistical consulting for students, clinicians, and researchers. Clear, structured guidance for research proposals, theses, and reproducible data analysis."
+  />
+  <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Thesis &amp; Analysis Desk — Proposals, Theses &amp; Statistical Advisory" />
+  <meta
+    property="og:description"
+    content="Independent academic research and statistical consulting for students, clinicians, and researchers. Clear, structured guidance for research proposals, theses, and reproducible data analysis."
+  />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Thesis &amp; Analysis Desk" />
+  <meta
+    name="twitter:description"
+    content="Clear, structured guidance for theses, research proposals, and reproducible data analysis in R and SPSS."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23F6F4EF' stroke='%231C1B19' stroke-width='2'/%3E%3Cpath d='M7 9h18M7 16h12M7 23h8' stroke='%231F4536' stroke-width='2.4' stroke-linecap='square'/%3E%3Cpath d='M23 15v9' stroke='%238A3B2E' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E"
+  />
+
+  <!-- Apply saved or system color scheme before first paint to prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tad-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Source Sans 3 (Body), IBM Plex Mono (Metadata & Tables) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ======================================================================
+       Archival Academic Press — Design Tokens
+       Warm paper-and-ink palette inspired by printed scientific monographs
+       ====================================================================== */
+    :root {
+      color-scheme: light;
+      --paper: #F6F4EF;
+      --paper-inset: #FAF8F4;
+      --tint: #ECE8E0;
+      --ink: #1C1B19;
+      --ink-muted: #57534E;
+      --rule: #D4CFC4;
+      --rule-strong: #1C1B19;
+      --accent: #1F4536;
+      --accent-hover: #163327;
+      --btn-bg: #1F4536;
+      --btn-bg-hover: #163327;
+      --btn-ink: #F6F4EF;
+      --oxblood: #8A3B2E;
+      --header-bg: rgba(246, 244, 239, 0.92);
+      --header-bg-scrolled: rgba(246, 244, 239, 0.97);
+      --header-border-scrolled: rgba(28, 27, 25, 0.22);
+      --header-shadow: 0 2px 14px rgba(28, 27, 25, 0.045);
+      --placeholder: #827C74;
+
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --max-w: 1180px;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --section-pad: clamp(3.75rem, 7vw, 6.25rem);
+      --radius: 2px;
+      --nav-h: 68px;
+      --t-fast: 160ms ease;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #151412;
+      --paper-inset: #1C1A17;
+      --tint: #23201C;
+      --ink: #EDE9E1;
+      --ink-muted: #A9A296;
+      --rule: #322E28;
+      --rule-strong: #EDE9E1;
+      --accent: #5FA686;
+      --accent-hover: #74BA9B;
+      --btn-bg: #2D664E;
+      --btn-bg-hover: #36785C;
+      --btn-ink: #F6F4EF;
+      --oxblood: #D97A6A;
+      --header-bg: rgba(21, 20, 18, 0.92);
+      --header-bg-scrolled: rgba(21, 20, 18, 0.97);
+      --header-border-scrolled: rgba(237, 233, 225, 0.18);
+      --header-shadow: 0 2px 16px rgba(0, 0, 0, 0.38);
+      --placeholder: #7D766B;
+    }
+
+    /* Reset & Base */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 20px);
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .section {
+      padding-block: var(--section-pad);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Editorial Typography Helpers */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .eyebrow .num {
+      color: var(--oxblood);
+      font-weight: 500;
+    }
+
+    .display-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4.4vw, 3.55rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.35rem;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .display-title em,
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.5rem 3rem;
+      align-items: end;
+      margin-bottom: 3rem;
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    /* Buttons & Editorial Links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.4rem;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), opacity var(--t-fast);
+    }
+
+    .btn-primary {
+      background-color: var(--btn-bg);
+      color: var(--btn-ink);
+      border-color: var(--btn-bg);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--btn-bg-hover);
+      border-color: var(--btn-bg-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--btn-bg);
+      border-color: var(--btn-bg);
+      color: var(--btn-ink);
+    }
+
+    .btn-sm {
+      padding: 0.55rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: color var(--t-fast), border-color var(--t-fast), opacity var(--t-fast);
+    }
+
+    .text-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ======================================================================
+       1. Top Navigation Bar
+       ====================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--paper);
+      background-color: var(--header-bg);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .site-header.is-scrolled {
+      background-color: var(--header-bg-scrolled);
+      border-bottom-color: var(--header-border-scrolled);
+      box-shadow: var(--header-shadow);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--nav-h);
+      gap: 1.5rem;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity var(--t-fast);
+    }
+
+    .wordmark:hover {
+      opacity: 0.85;
+    }
+
+    .wordmark-mark {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--paper-inset);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .wordmark-mark svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .wordmark-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.65rem;
+    }
+
+    .wordmark-meta {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-left: 0.65rem;
+      border-left: 1px solid var(--rule);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      background-color: var(--paper-inset);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--ink);
+      background-color: var(--tint);
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-sun {
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding-block: 6px;
+      white-space: nowrap;
+      transition: color var(--t-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 200ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--ink);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-links a.is-active {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      padding: 0.56rem 1.05rem;
+      font-size: 0.85rem;
+      gap: 0.4rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: var(--paper-inset);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 0.45rem 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color var(--t-fast), background-color var(--t-fast);
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--ink);
+      background-color: var(--tint);
+    }
+
+    .menu-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle .icon-close {
+      display: none;
+    }
+
+    .menu-toggle[aria-expanded="true"] .icon-menu {
+      display: none;
+    }
+
+    .menu-toggle[aria-expanded="true"] .icon-close {
+      display: block;
+    }
+
+    .mobile-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      overflow: hidden;
+      background-color: var(--paper-inset);
+      border-top: 1px solid transparent;
+      transition: grid-template-rows 240ms ease, border-color 240ms ease;
+    }
+
+    .mobile-drawer-inner {
+      overflow: hidden;
+    }
+
+    .mobile-drawer-content {
+      padding-block: 0.75rem 1.35rem;
+    }
+
+    .mobile-drawer.is-open {
+      grid-template-rows: 1fr;
+      border-top-color: var(--rule);
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      margin: 0 0 1.1rem;
+      padding: 0;
+    }
+
+    .mobile-drawer li {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .mobile-drawer li a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.82rem 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color var(--t-fast), padding-left var(--t-fast);
+    }
+
+    .mobile-drawer li a:hover,
+    .mobile-drawer li a.is-active {
+      color: var(--accent);
+      padding-left: 0.25rem;
+    }
+
+    .mobile-drawer .m-link-left {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.7rem;
+    }
+
+    .mobile-drawer .m-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--oxblood);
+      letter-spacing: 0.06em;
+    }
+
+    .mobile-drawer .m-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .mobile-drawer-actions {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .mobile-drawer-actions .btn {
+      width: 100%;
+    }
+
+    /* ======================================================================
+       2. Hero Section — Asymmetric 60 / 40 Editorial Split
+       ====================================================================== */
+    .hero {
+      padding-block: clamp(3.25rem, 6.5vw, 5.75rem);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+      gap: clamp(2.25rem, 4.5vw, 4rem);
+      align-items: start;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 54ch;
+      margin: 0 0 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .meta-value {
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Hero Printed Specimen Card (No shadow, crisp 1px rule) */
+    .specimen-card {
+      border: 1px solid var(--rule);
+      background-color: var(--paper-inset);
+    }
+
+    .specimen-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.15rem;
+      background-color: var(--tint);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .specimen-topbar .tag-sample {
+      color: var(--oxblood);
+      font-weight: 500;
+    }
+
+    .specimen-body {
+      padding: 1.25rem 1.15rem 1.15rem;
+    }
+
+    .table-caption-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin: 0 0 0.2rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .table-caption-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0 0 0.95rem;
+      line-height: 1.45;
+    }
+
+    /* Academic Booktabs Style Table */
+    .journal-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .journal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+
+    .journal-table th {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-align: left;
+      padding: 0.55rem 0.45rem;
+      border-bottom: 1px solid var(--rule-strong);
+      white-space: nowrap;
+    }
+
+    .journal-table th.num,
+    .journal-table td.num {
+      text-align: right;
+    }
+
+    .journal-table td {
+      font-size: 0.81rem;
+      padding: 0.52rem 0.45rem;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+      vertical-align: top;
+    }
+
+    .journal-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .journal-table td.mono-cell {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .sig-star {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .table-note {
+      margin: 0.8rem 0 0;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .table-note strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .specimen-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.9rem;
+      padding: 0.65rem 1.15rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .specimen-foot a {
+      color: var(--accent);
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+    }
+
+    .specimen-foot a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* ======================================================================
+       3. Core Services — 3-Column Grid with 1px Vertical Hairlines
+       ====================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .service-col {
+      display: flex;
+      flex-direction: column;
+      padding: 2.25rem 2rem;
+    }
+
+    .service-col:first-child {
+      padding-left: 0;
+    }
+
+    .service-col:last-child {
+      padding-right: 0;
+    }
+
+    .service-col + .service-col {
+      border-left: 1px solid var(--rule);
+    }
+
+    .service-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      margin-bottom: 0.9rem;
+    }
+
+    .service-title {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 400;
+      line-height: 1.24;
+      margin: 0 0 0.9rem;
+      color: var(--ink);
+    }
+
+    .service-desc {
+      margin: 0 0 1.4rem;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+
+    .service-list {
+      list-style: none;
+      margin: 0 0 1.8rem;
+      padding: 0;
+    }
+
+    .service-list li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .service-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    .service-deliverables {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .service-deliverables span {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    /* ======================================================================
+       4. How Engagement Works — 4-Step Horizontal Editorial Timeline
+       ====================================================================== */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .workflow-step {
+      padding: 1.85rem 1.65rem 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .workflow-step:first-child {
+      padding-left: 0;
+    }
+
+    .workflow-step:last-child {
+      padding-right: 0;
+    }
+
+    .workflow-step + .workflow-step {
+      border-left: 1px solid var(--rule);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+    }
+
+    .step-time {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin: 0 0 0.65rem;
+      color: var(--ink);
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* ======================================================================
+       5. Sample Deliverables — Tabbed Minimalist Showcase
+       ====================================================================== */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 2rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 0;
+    }
+
+    .tab-btn {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 0.85rem 0 0.95rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color var(--t-fast), border-color var(--t-fast);
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-panel {
+      border: 1px solid var(--rule);
+      border-top: none;
+      background-color: var(--paper-inset);
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .artifact-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .artifact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      margin-bottom: 0.35rem;
+    }
+
+    .artifact-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .artifact-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border: 1px solid var(--rule);
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--radius);
+    }
+
+    /* Tab 1: Proposal Structure */
+    .proposal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2.25rem 3rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .proposal-section-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .proposal-section-list li {
+      display: grid;
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-block: 0.78rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .proposal-section-list li:first-child {
+      padding-top: 0;
+    }
+
+    .proposal-sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--oxblood);
+      padding-top: 0.15rem;
+    }
+
+    .proposal-sec-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
+    }
+
+    .proposal-sec-desc {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .criteria-box {
+      border: 1px solid var(--rule);
+      background-color: var(--paper);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .criteria-box h4 {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .criteria-box.exclusion h4 {
+      color: var(--oxblood);
+    }
+
+    .criteria-box ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+      line-height: 1.58;
+    }
+
+    .formula-block {
+      background-color: var(--tint);
+      border-left: 2px solid var(--accent);
+      padding: 0.85rem 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .formula-block .f-label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Methodology Flowchart (Pure CSS) */
+    .flowchart-wrap {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .flowchart-caption {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 1rem;
+    }
+
+    .flowchart {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    .flow-node {
+      position: relative;
+      border: 1px solid var(--rule);
+      background-color: var(--paper);
+      padding: 0.9rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .flow-node::after {
+      content: "→";
+      position: absolute;
+      right: -0.68rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      background-color: var(--paper-inset);
+      padding-inline: 2px;
+      line-height: 1;
+      z-index: 2;
+    }
+
+    .flow-node:last-child::after {
+      display: none;
+    }
+
+    .flow-stage {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+    }
+
+    .flow-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .flow-meta {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Tab 2: Statistical Table Extras */
+    .sub-table-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 2rem;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .diagnostic-ledger {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .diagnostic-ledger li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.82rem;
+    }
+
+    .diagnostic-ledger li:last-child {
+      border-bottom: none;
+    }
+
+    .diagnostic-ledger .d-val {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Tab 3: Analysis Summary Memo */
+    .memo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem 2.5rem;
+    }
+
+    .memo-block {
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .memo-block.full {
+      grid-column: 1 / -1;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .memo-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      margin-bottom: 0.45rem;
+    }
+
+    .memo-text {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .viva-qa {
+      background-color: var(--tint);
+      border: 1px solid var(--rule);
+      padding: 1.25rem 1.4rem;
+    }
+
+    .viva-q {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-style: italic;
+      color: var(--ink);
+      margin: 0 0 0.55rem;
+    }
+
+    /* ======================================================================
+       6. Standards & Confidentiality Strip
+       ====================================================================== */
+    .standards-strip {
+      background-color: var(--tint);
+      border-bottom: 1px solid var(--rule);
+      padding-block: 2.35rem;
+    }
+
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .standard-item {
+      padding-inline: 2rem;
+    }
+
+    .standard-item:first-child {
+      padding-left: 0;
+    }
+
+    .standard-item:last-child {
+      padding-right: 0;
+    }
+
+    .standard-item + .standard-item {
+      border-left: 1px solid var(--rule);
+    }
+
+    .standard-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 0.35rem;
+    }
+
+    .standard-desc {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* ======================================================================
+       7. FAQ Section — Clean Editorial Ledger Accordion
+       ====================================================================== */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 2.5rem 4rem;
+      align-items: start;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.15rem 0;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.16rem;
+      font-weight: 400;
+      line-height: 1.35;
+      transition: color var(--t-fast);
+    }
+
+    .faq-trigger:hover {
+      color: var(--accent);
+    }
+
+    .faq-symbol {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--oxblood);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .faq-panel {
+      padding: 0 0 1.25rem;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      max-width: 64ch;
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    .faq-panel p {
+      margin: 0;
+    }
+
+    /* ======================================================================
+       8. Inquiry & Consultation Section
+       ====================================================================== */
+    .inquiry-section {
+      padding-block: var(--section-pad);
+    }
+
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 3rem 4.5rem;
+      align-items: start;
+    }
+
+    .contact-lead {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      margin: 1rem 0 1.75rem;
+      max-width: 40ch;
+      line-height: 1.65;
+    }
+
+    .response-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      border-top: 1px solid var(--oxblood);
+      border-bottom: 1px solid var(--oxblood);
+      padding: 0.3rem 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-details {
+      margin: 0 0 1.75rem;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .contact-details li {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .contact-details .c-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .contact-details a,
+    .contact-details .c-val {
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .contact-details a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .prep-note {
+      margin-top: 1.75rem;
+      padding: 1.15rem 1.25rem;
+      background-color: var(--tint);
+      border-left: 2px solid var(--rule-strong);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .prep-note strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+    }
+
+    /* Border-Based Editorial Intake Form */
+    .form-card {
+      border: 1px solid var(--rule);
+      background-color: var(--paper-inset);
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    }
+
+    .form-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .form-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .form-card-req {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 1.75rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1.5rem;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .field label .req {
+      color: var(--oxblood);
+      margin-left: 2px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: 0.58rem 0;
+      font-size: 0.96rem;
+      color: var(--ink);
+      transition: border-color var(--t-fast), background-color var(--t-fast);
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+      border: 1px solid var(--rule);
+      background-color: var(--paper);
+      padding: 0.75rem 0.85rem;
+      line-height: 1.55;
+      margin-top: 0.15rem;
+    }
+
+    .field select {
+      cursor: pointer;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--placeholder);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error textarea {
+      border-color: var(--oxblood);
+    }
+
+    .field-error {
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--oxblood);
+      min-height: 1em;
+    }
+
+    .form-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.5rem;
+    }
+
+    .form-privacy {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 34ch;
+      line-height: 1.45;
+    }
+
+    /* Confirmation Receipt State */
+    .confirmation-panel {
+      border: 1px solid var(--accent);
+      background-color: var(--paper);
+      padding: 1.75rem;
+    }
+
+    .confirmation-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .confirmation-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      margin: 0 0 0.75rem;
+      color: var(--ink);
+    }
+
+    .confirmation-summary {
+      list-style: none;
+      margin: 1.25rem 0 1.5rem;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .confirmation-summary li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.88rem;
+    }
+
+    .confirmation-summary .cs-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .confirmation-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+    }
+
+    /* ======================================================================
+       9. Minimalist Footer
+       ====================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding-block: 1.75rem 2.25rem;
+      background-color: var(--paper);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem 1.15rem;
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      transition: color var(--t-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* ======================================================================
+       10. Floating WhatsApp Trigger (Minimal rectangular forest green)
+       ====================================================================== */
+    .wa-float {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.68rem 1rem;
+      background-color: var(--btn-bg);
+      color: var(--btn-ink);
+      border: 1px solid var(--btn-bg-hover);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color var(--t-fast), opacity var(--t-fast);
+    }
+
+    .wa-float:hover {
+      background-color: var(--btn-bg-hover);
+    }
+
+    .wa-float svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ======================================================================
+       Responsive Breakpoints
+       ====================================================================== */
+    @media (max-width: 1024px) {
+      .wordmark-meta {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .section-header {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 2.25rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-col,
+      .service-col:first-child,
+      .service-col:last-child {
+        padding: 1.85rem 0;
+      }
+
+      .service-col + .service-col {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+      }
+
+      .workflow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .workflow-step:nth-child(2n + 1) {
+        padding-left: 0;
+        border-left: none;
+      }
+
+      .workflow-step:nth-child(2n) {
+        padding-right: 0;
+      }
+
+      .workflow-step:nth-child(n + 3) {
+        border-top: 1px solid var(--rule);
+      }
+
+      .proposal-grid,
+      .sub-table-grid,
+      .faq-layout,
+      .inquiry-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flowchart {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+
+      .flow-node::after {
+        content: "↓";
+        right: auto;
+        left: 1rem;
+        top: auto;
+        bottom: -0.78rem;
+        transform: none;
+      }
+
+      .standards-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .standard-item,
+      .standard-item:first-child,
+      .standard-item:last-child {
+        padding: 0;
+      }
+
+      .standard-item + .standard-item {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        padding-top: 1.5rem;
+      }
+    }
+
+    @media (min-width: 781px) {
+      .mobile-drawer {
+        display: none;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .eyebrow {
+        flex-wrap: wrap;
+        gap: 0.35rem 0.5rem;
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+      }
+
+      .nav-right {
+        display: none;
+      }
+
+      .wordmark-meta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .workflow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow-step,
+      .workflow-step:first-child,
+      .workflow-step:last-child {
+        padding: 1.5rem 0;
+        border-left: none;
+      }
+
+      .workflow-step + .workflow-step {
+        border-top: 1px solid var(--rule);
+      }
+
+      .hero-meta-strip,
+      .memo-grid,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .site-footer {
+        padding-bottom: 5.25rem;
+      }
+
+      .wa-float {
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.62rem 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-inner {
+        gap: 0.75rem;
+      }
+
+      .wordmark {
+        font-size: 1.06rem;
+        gap: 0.5rem;
+      }
+
+      .wordmark-mark {
+        width: 24px;
+        height: 24px;
+      }
+
+      .wordmark-mark svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .nav-controls {
+        gap: 0.45rem;
+      }
+
+      .theme-toggle {
+        width: 32px;
+        height: 32px;
+      }
+
+      .menu-toggle {
+        padding: 0.42rem 0.55rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <!-- EmailJS Browser SDK v4 -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+</head>
+<body>
+  <!-- ====================================================================
+       1. Top Navigation Bar
+       ==================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="wordmark" aria-label="Thesis &amp; Analysis Desk home">
+        <span class="wordmark-mark" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square">
+            <path d="M2.5 3.5h11" />
+            <path d="M2.5 8h7.5" />
+            <path d="M2.5 12.5h5" />
+            <path d="M12.5 7.5v5.5" stroke="var(--oxblood)" />
+          </svg>
+        </span>
+        <span class="wordmark-text">
+          <span>Thesis &amp; Analysis Desk</span>
+          <span class="wordmark-meta">Research Advisory</span>
+        </span>
+      </a>
+
+      <div class="nav-controls">
+        <nav class="nav-right" aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#services" data-nav-link="services">Services</a></li>
+            <li><a href="#process" data-nav-link="process">Process</a></li>
+            <li><a href="#samples" data-nav-link="samples">Samples</a></li>
+            <li><a href="#faq" data-nav-link="faq">FAQ</a></li>
+          </ul>
+          <a href="#inquiry" class="btn btn-primary btn-sm nav-cta">Request Consultation <span aria-hidden="true">&rarr;</span></a>
+        </nav>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle light/dark mode"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true">
+            <path d="M2 4h12M2 8h12M2 12h12" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true">
+            <path d="M3 3l10 10M13 3L3 13" />
+          </svg>
+          <span class="menu-toggle-label">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <div class="mobile-drawer-inner">
+        <div class="container mobile-drawer-content">
+          <ul>
+            <li>
+              <a href="#services" data-nav-link="services">
+                <span class="m-link-left"><span class="m-num">01</span><span>Services</span></span>
+                <span class="m-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="#process" data-nav-link="process">
+                <span class="m-link-left"><span class="m-num">02</span><span>Process</span></span>
+                <span class="m-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="#samples" data-nav-link="samples">
+                <span class="m-link-left"><span class="m-num">03</span><span>Samples</span></span>
+                <span class="m-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="#faq" data-nav-link="faq">
+                <span class="m-link-left"><span class="m-num">04</span><span>FAQ</span></span>
+                <span class="m-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+          <div class="mobile-drawer-actions">
+            <a href="#inquiry" class="btn btn-primary btn-sm">Request Consultation &rarr;</a>
+            <a
+              href="https://wa.me/9779765036539?text=Hi%2C%20I%20need%20guidance%20with%20my%20thesis%2Fproposal%2Fdata%20analysis."
+              class="btn btn-outline btn-sm js-wa-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp &middot; +977 9765036539
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <!-- ==================================================================
+         2. Hero Section (Asymmetric 60/40 Split)
+         ================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">
+            <span class="num">01</span>
+            <span>— Academic Advisory &amp; Statistical Support</span>
+          </p>
+          <h1 class="display-title">
+            Clear, structured guidance for <em>theses, research proposals,</em> and <em>data analysis.</em>
+          </h1>
+          <p class="hero-lead">
+            Independent consulting for undergraduates, postgraduates, clinicians, and independent researchers who need defensible methodology, accurate statistical tables, and calm pre-submission structure.
+          </p>
+          <div class="hero-actions">
+            <a href="#inquiry" class="btn btn-primary">Submit Your Inquiry</a>
+            <a
+              href="https://wa.me/9779765036539?text=Hi%2C%20I%20need%20guidance%20with%20my%20thesis%2Fproposal%2Fdata%20analysis."
+              class="text-link js-wa-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Message on WhatsApp &rarr;
+            </a>
+          </div>
+          <div class="hero-meta-strip">
+            <div class="meta-item">
+              <span class="meta-label">Primary Fields</span>
+              <span class="meta-value">Medicine &middot; Public Health &middot; Social Sciences &middot; Management</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Response Window</span>
+              <span class="meta-value">Initial scope &amp; quote typically within 24 hours</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 40%: Printed Table Specimen Card -->
+        <aside class="specimen-card" aria-label="Sample statistical output table">
+          <div class="specimen-topbar">
+            <span>Specimen &middot; Output Format</span>
+            <span class="tag-sample">Mock Data</span>
+          </div>
+          <div class="specimen-body">
+            <h2 class="table-caption-title">Table 2. Multivariate Logistic Regression</h2>
+            <p class="table-caption-sub">
+              Adjusted predictors of 30-day hospital readmission (<em>n</em> = 412; 68 events).
+            </p>
+            <div class="journal-table-wrap">
+              <table class="journal-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Predictor Variable</th>
+                    <th scope="col" class="num">aOR</th>
+                    <th scope="col" class="num">95% CI</th>
+                    <th scope="col" class="num"><em>p</em>-value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Age (per 10 yrs)</td>
+                    <td class="num mono-cell">1.38</td>
+                    <td class="num mono-cell">1.14&ndash;1.67</td>
+                    <td class="num mono-cell sig-star">0.001**</td>
+                  </tr>
+                  <tr>
+                    <td>Comorbidity (CCI &ge; 3)</td>
+                    <td class="num mono-cell">2.46</td>
+                    <td class="num mono-cell">1.41&ndash;4.29</td>
+                    <td class="num mono-cell sig-star">0.002**</td>
+                  </tr>
+                  <tr>
+                    <td>Follow-up &lt; 7 days</td>
+                    <td class="num mono-cell">0.54</td>
+                    <td class="num mono-cell">0.31&ndash;0.94</td>
+                    <td class="num mono-cell sig-star">0.029*</td>
+                  </tr>
+                  <tr>
+                    <td>Length of stay (days)</td>
+                    <td class="num mono-cell">1.07</td>
+                    <td class="num mono-cell">0.99&ndash;1.16</td>
+                    <td class="num mono-cell">0.094</td>
+                  </tr>
+                  <tr>
+                    <td>Male sex (ref: Female)</td>
+                    <td class="num mono-cell">1.18</td>
+                    <td class="num mono-cell">0.71&ndash;1.96</td>
+                    <td class="num mono-cell">0.523</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">
+              <strong>Model fit:</strong> Hosmer&ndash;Lemeshow &chi;&sup2; = 6.14, <em>p</em> = 0.63; AUC = 0.79.
+              Significant at *<em>p</em> &lt; 0.05, **<em>p</em> &lt; 0.01.
+            </p>
+          </div>
+          <div class="specimen-foot">
+            <span>Format: Vancouver / APA 7th</span>
+            <a href="#samples">Inspect More Artifacts &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         3. Core Services (3-Column Grid with 1px Vertical Hairlines)
+         ================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <p class="eyebrow">
+          <span class="num">02</span>
+          <span>— Scope of Support</span>
+        </p>
+        <div class="section-header">
+          <h2 class="section-title">Three disciplines of academic preparation, structured to journal standards.</h2>
+          <p class="section-intro">
+            Engage a single stage—such as focused protocol drafting or statistical testing—or combine all three across the lifecycle of a dissertation.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-col">
+            <div class="service-index">Service 01</div>
+            <h3 class="service-title">Research Proposals &amp; Protocols</h3>
+            <p class="service-desc">
+              Turn an initial topic idea into a focused, committee-ready protocol built around clear objectives and a defensible study design.
+            </p>
+            <ul class="service-list">
+              <li>Topic refinement and literature gap framing</li>
+              <li>SMART primary and secondary objectives</li>
+              <li>Methodology architecture and sample size justification</li>
+              <li>Inclusion/exclusion criteria and operational definitions</li>
+            </ul>
+            <div class="service-deliverables">
+              <span>Typical Deliverables</span>
+              Formatted synopsis, study timeline (Gantt), sample size calculation note.
+            </div>
+          </article>
+
+          <article class="service-col">
+            <div class="service-index">Service 02</div>
+            <h3 class="service-title">Thesis Structuring &amp; Review</h3>
+            <p class="service-desc">
+              Bring coherence, argument discipline, and consistent academic tone to multi-chapter theses, dissertations, and journal manuscripts.
+            </p>
+            <ul class="service-list">
+              <li>Chapter-by-chapter outlines aligned to university rubrics</li>
+              <li>Critical literature synthesis (not annotated summaries)</li>
+              <li>Balanced discussion anchored directly to your findings</li>
+              <li>Honest limitations and targeted recommendations</li>
+              <li>Pre-submission technical and reference consistency review</li>
+            </ul>
+            <div class="service-deliverables">
+              <span>Typical Deliverables</span>
+              Annotated structural review, tracked-change feedback, cross-checked citations, submission readiness sheet.
+            </div>
+          </article>
+
+          <article class="service-col">
+            <div class="service-index">Service 03</div>
+            <h3 class="service-title">Statistical &amp; Data Analysis</h3>
+            <p class="service-desc">
+              Transparent, reproducible analysis with explicit assumption checks so every figure and <em>p</em>-value holds up under examiner scrutiny.
+            </p>
+            <ul class="service-list">
+              <li>Data cleaning, coding verification, and missing-data audit</li>
+              <li>Normality and variance checks before selecting tests</li>
+              <li>Parametric, non-parametric, and regression modeling</li>
+              <li>APA or Vancouver publication tables and clean figures</li>
+              <li>Plain-language interpretation notes for viva defense</li>
+            </ul>
+            <div class="service-deliverables">
+              <span>Typical Deliverables</span>
+              Clean analysis tables, vector figures, syntax/codebook (R or SPSS), results walkthrough memo.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         4. How Engagement Works (4-Step Horizontal Editorial Timeline)
+         ================================================================== -->
+    <section class="section" id="process">
+      <div class="container">
+        <p class="eyebrow">
+          <span class="num">03</span>
+          <span>— Workflow</span>
+        </p>
+        <div class="section-header">
+          <h2 class="section-title">A predictable four-step sequence built around your submission calendar.</h2>
+          <p class="section-intro">
+            Every project starts with a written scope document specifying exact deliverables, file formats, and review milestones before any work begins.
+          </p>
+        </div>
+
+        <ol class="workflow-grid" style="list-style: none; padding: 0; margin: 0;">
+          <li class="workflow-step">
+            <div class="step-top">
+              <span class="step-num">Step 01</span>
+              <span class="step-time">Day 1</span>
+            </div>
+            <h3 class="step-title">Share Your Brief</h3>
+            <p class="step-desc">
+              Send your topic, university guidelines, draft chapter, or raw spreadsheet alongside your target submission date.
+            </p>
+          </li>
+
+          <li class="workflow-step">
+            <div class="step-top">
+              <span class="step-num">Step 02</span>
+              <span class="step-time">Within 24 hrs</span>
+            </div>
+            <h3 class="step-title">Scope &amp; Quote</h3>
+            <p class="step-desc">
+              Receive a written outline of the proposed approach, milestone schedule, and a transparent, fixed fee with no hidden add-ons.
+            </p>
+          </li>
+
+          <li class="workflow-step">
+            <div class="step-top">
+              <span class="step-num">Step 03</span>
+              <span class="step-time">Milestone-Based</span>
+            </div>
+            <h3 class="step-title">Structured Execution</h3>
+            <p class="step-desc">
+              Iterative drafts, checked statistical tables, and crisp figures shared at planned checkpoints so you can give supervisor feedback early.
+            </p>
+          </li>
+
+          <li class="workflow-step">
+            <div class="step-top">
+              <span class="step-num">Step 04</span>
+              <span class="step-time">Pre-Submission</span>
+            </div>
+            <h3 class="step-title">Defense Readiness</h3>
+            <p class="step-desc">
+              Short walkthrough notes explaining why each test was selected and how to interpret key findings clearly during your viva or review.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         5. Sample Deliverables / Work Specimens (Tabbed Showcase)
+         ================================================================== -->
+    <section class="section" id="samples">
+      <div class="container">
+        <p class="eyebrow">
+          <span class="num">04</span>
+          <span>— Selected Artifacts</span>
+        </p>
+        <div class="section-header">
+          <h2 class="section-title">Inspect how deliverables are formatted before you inquire.</h2>
+          <p class="section-intro">
+            All excerpts below use illustrative mock data to demonstrate table hygiene, protocol logic, and plain-language reporting style.
+          </p>
+        </div>
+
+        <div role="tablist" aria-label="Sample deliverable categories" class="tabs-bar">
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-proposal"
+            aria-selected="true"
+            aria-controls="panel-proposal"
+          >
+            Proposal Structure
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-table"
+            aria-selected="false"
+            aria-controls="panel-table"
+            tabindex="-1"
+          >
+            Statistical Table
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-summary"
+            aria-selected="false"
+            aria-controls="panel-summary"
+            tabindex="-1"
+          >
+            Analysis Summary
+          </button>
+        </div>
+
+        <!-- Tab Panel 1: Proposal Structure -->
+        <div
+          id="panel-proposal"
+          role="tabpanel"
+          aria-labelledby="tab-proposal"
+          class="tab-panel"
+        >
+          <div class="artifact-header">
+            <div>
+              <div class="artifact-label">Specimen A &middot; Protocol Blueprint</div>
+              <h3 class="artifact-title">Prospective Cohort Study — Synopsis Architecture</h3>
+            </div>
+            <span class="artifact-tag">Proposal Ready</span>
+          </div>
+
+          <div class="proposal-grid">
+            <ul class="proposal-section-list">
+              <li>
+                <span class="proposal-sec-num">1.1</span>
+                <div>
+                  <div class="proposal-sec-title">Working Title &amp; Framing</div>
+                  <div class="proposal-sec-desc">Concise title naming population, primary exposure/intervention, key outcome, and study design.</div>
+                </div>
+              </li>
+              <li>
+                <span class="proposal-sec-num">1.2</span>
+                <div>
+                  <div class="proposal-sec-title">Background &amp; Research Gap</div>
+                  <div class="proposal-sec-desc">3-paragraph funnel moving from global burden to local evidence gap, citing recent primary studies.</div>
+                </div>
+              </li>
+              <li>
+                <span class="proposal-sec-num">1.3</span>
+                <div>
+                  <div class="proposal-sec-title">Primary &amp; Secondary Objectives</div>
+                  <div class="proposal-sec-desc">Measurable verbs tied directly to specific endpoints and statistical tests to prevent scope drift.</div>
+                </div>
+              </li>
+              <li>
+                <span class="proposal-sec-num">1.4</span>
+                <div>
+                  <div class="proposal-sec-title">Sample Size &amp; Power Logic</div>
+                  <div class="proposal-sec-desc">Documented assumptions, reference study cited for expected effect size, and attrition buffer.</div>
+                </div>
+              </li>
+              <li>
+                <span class="proposal-sec-num">1.5</span>
+                <div>
+                  <div class="proposal-sec-title">Statistical Analysis Plan</div>
+                  <div class="proposal-sec-desc">Pre-specified descriptive summary, primary hypothesis test, and multivariable adjustment strategy.</div>
+                </div>
+              </li>
+            </ul>
+
+            <div>
+              <div class="criteria-box">
+                <h4>Inclusion Criteria</h4>
+                <ul>
+                  <li>Adults aged 18&ndash;65 years presenting to outpatient clinic</li>
+                  <li>Confirmed primary diagnosis via standard clinical criteria</li>
+                  <li>Written informed consent provided prior to enrollment</li>
+                </ul>
+              </div>
+              <div class="criteria-box exclusion">
+                <h4>Exclusion Criteria</h4>
+                <ul>
+                  <li>Incomplete baseline laboratory records at screening</li>
+                  <li>Prior participation in a concurrent intervention trial</li>
+                  <li>Inability to complete 8-week follow-up assessment</li>
+                </ul>
+              </div>
+              <div class="formula-block">
+                <span class="f-label">Sample Size Note (Cochran's Formula, 95% CI)</span>
+                n = [ Z&sup2; &middot; p(1 &minus; p) ] / d&sup2; = 334.4<br />
+                +10% non-response &rarr; <strong>n<sub>final</sub> = 372 participants</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="flowchart-wrap">
+            <p class="flowchart-caption">Figure 1. Methodological Workflow &amp; Participant Progression</p>
+            <div class="flowchart" aria-label="Study workflow stages">
+              <div class="flow-node">
+                <span class="flow-stage">Stage 01</span>
+                <span class="flow-title">Identification</span>
+                <span class="flow-meta">Screen consecutive clinic intake records</span>
+              </div>
+              <div class="flow-node">
+                <span class="flow-stage">Stage 02</span>
+                <span class="flow-title">Eligibility</span>
+                <span class="flow-meta">Apply inclusion &amp; exclusion criteria</span>
+              </div>
+              <div class="flow-node">
+                <span class="flow-stage">Stage 03</span>
+                <span class="flow-title">Baseline Audit</span>
+                <span class="flow-meta">Consent, demographics &amp; index score</span>
+              </div>
+              <div class="flow-node">
+                <span class="flow-stage">Stage 04</span>
+                <span class="flow-title">Follow-Up</span>
+                <span class="flow-meta">Standardized reassessment at Week 8</span>
+              </div>
+              <div class="flow-node">
+                <span class="flow-stage">Stage 05</span>
+                <span class="flow-title">Analysis</span>
+                <span class="flow-meta">Assumption checks &amp; adjusted modeling</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Panel 2: Statistical Table -->
+        <div
+          id="panel-table"
+          role="tabpanel"
+          aria-labelledby="tab-table"
+          class="tab-panel"
+          hidden
+        >
+          <div class="artifact-header">
+            <div>
+              <div class="artifact-label">Specimen B &middot; Publication Table</div>
+              <h3 class="artifact-title">Table 3. One-Way ANOVA — Retention Score by Learning Format</h3>
+            </div>
+            <span class="artifact-tag">APA 7th &middot; Mock Data</span>
+          </div>
+
+          <p class="table-caption-sub" style="margin-bottom: 1rem;">
+            Comparison of mean Week 8 assessment scores (0&ndash;100 scale) across three randomized arms (<em>N</em> = 180; <em>n</em> = 60 per arm).
+          </p>
+
+          <div class="journal-table-wrap">
+            <table class="journal-table">
+              <thead>
+                <tr>
+                  <th scope="col">Study Arm</th>
+                  <th scope="col" class="num"><em>n</em></th>
+                  <th scope="col" class="num">Mean (SD)</th>
+                  <th scope="col" class="num">95% CI for Mean</th>
+                  <th scope="col" class="num"><em>F</em>(2, 177)</th>
+                  <th scope="col" class="num"><em>p</em>-value</th>
+                  <th scope="col" class="num">&eta;&sup2;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Control (Standard Text)</td>
+                  <td class="num mono-cell">60</td>
+                  <td class="num mono-cell">61.4 (9.8)</td>
+                  <td class="num mono-cell">[58.9, 63.9]</td>
+                  <td class="num mono-cell" rowspan="3" style="vertical-align: middle;">24.70</td>
+                  <td class="num mono-cell sig-star" rowspan="3" style="vertical-align: middle;">&lt; 0.001***</td>
+                  <td class="num mono-cell" rowspan="3" style="vertical-align: middle;">0.218</td>
+                </tr>
+                <tr>
+                  <td>Guided Self-Study</td>
+                  <td class="num mono-cell">60</td>
+                  <td class="num mono-cell">68.9 (9.2)</td>
+                  <td class="num mono-cell">[66.5, 71.3]</td>
+                </tr>
+                <tr>
+                  <td>Structured Workshop</td>
+                  <td class="num mono-cell">60</td>
+                  <td class="num mono-cell">73.2 (8.9)</td>
+                  <td class="num mono-cell">[70.9, 75.5]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sub-table-grid">
+            <div>
+              <p class="artifact-label" style="margin-bottom: 0.65rem;">Post-Hoc Pairwise Comparisons (Tukey HSD)</p>
+              <div class="journal-table-wrap">
+                <table class="journal-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Comparison</th>
+                      <th scope="col" class="num">Mean Diff.</th>
+                      <th scope="col" class="num"><em>q</em>-stat</th>
+                      <th scope="col" class="num">Adjusted <em>p</em></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Workshop vs. Control</td>
+                      <td class="num mono-cell">+11.8</td>
+                      <td class="num mono-cell">9.82</td>
+                      <td class="num mono-cell sig-star">&lt; 0.001***</td>
+                    </tr>
+                    <tr>
+                      <td>Self-Study vs. Control</td>
+                      <td class="num mono-cell">+7.5</td>
+                      <td class="num mono-cell">6.24</td>
+                      <td class="num mono-cell sig-star">&lt; 0.001***</td>
+                    </tr>
+                    <tr>
+                      <td>Workshop vs. Self-Study</td>
+                      <td class="num mono-cell">+4.3</td>
+                      <td class="num mono-cell">3.58</td>
+                      <td class="num mono-cell sig-star">&lt; 0.05*</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <p class="artifact-label" style="margin-bottom: 0.65rem;">Assumption Checks Logged</p>
+              <ul class="diagnostic-ledger">
+                <li><span>Shapiro&ndash;Wilk (Residuals)</span><span class="d-val">p = 0.24 &middot; Pass</span></li>
+                <li><span>Levene&rsquo;s Test (Variance)</span><span class="d-val">p = 0.61 &middot; Pass</span></li>
+                <li><span>Extreme Outliers (&gt; 3 SD)</span><span class="d-val">0 Detected</span></li>
+                <li><span>SS<sub>between</sub> / SS<sub>within</sub></span><span class="d-val">4279.6 / 15333.5</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Panel 3: Analysis Summary -->
+        <div
+          id="panel-summary"
+          role="tabpanel"
+          aria-labelledby="tab-summary"
+          class="tab-panel"
+          hidden
+        >
+          <div class="artifact-header">
+            <div>
+              <div class="artifact-label">Specimen C &middot; Defense Walkthrough Memo</div>
+              <h3 class="artifact-title">Plain-Language Results Interpretation (Excerpt)</h3>
+            </div>
+            <span class="artifact-tag">Viva Preparation</span>
+          </div>
+
+          <div class="memo-grid">
+            <div class="memo-block">
+              <div class="memo-kicker">Key Finding</div>
+              <p class="memo-text">
+                Both structured formats outperformed the standard-text control group at Week 8. Participants assigned to the workshop achieved the highest average retention score (73.2 vs. 61.4 points), with a statistically meaningful advantage over self-study alone.
+              </p>
+            </div>
+
+            <div class="memo-block">
+              <div class="memo-kicker">Effect Size Context</div>
+              <p class="memo-text">
+                An eta-squared (&eta;&sup2;) value of 0.218 indicates that approximately 21.8% of the variation in retention scores is explained by learning format assignment—representing a large practical effect rather than merely a small difference flagged by sample size.
+              </p>
+            </div>
+
+            <div class="memo-block">
+              <div class="memo-kicker">Why Parametric ANOVA Was Chosen</div>
+              <p class="memo-text">
+                Residual normality (Shapiro&ndash;Wilk <em>p</em> = 0.24) and variance homogeneity (Levene&rsquo;s <em>p</em> = 0.61) were both satisfied across equal arm sizes (<em>n</em> = 60). Had either assumption failed, Kruskal&ndash;Wallis with Dunn&rsquo;s post-hoc correction would have been reported instead.
+              </p>
+            </div>
+
+            <div class="memo-block">
+              <div class="memo-kicker">Recommended Discussion Caution</div>
+              <p class="memo-text">
+                Because participants were assessed only at Week 8, the finding establishes short-to-medium-term retention only. Note that facilitator time was higher in the workshop arm, which should be acknowledged when discussing resource cost.
+              </p>
+            </div>
+
+            <div class="memo-block full">
+              <div class="viva-qa">
+                <div class="memo-kicker">Likely Examiner Question &amp; Suggested Response</div>
+                <p class="viva-q">
+                  &ldquo;Why did you run Tukey HSD instead of three separate independent t-tests?&rdquo;
+                </p>
+                <p class="memo-text">
+                  Running three unadjusted <em>t</em>-tests inflates the family-wise Type I error rate above 5% (approximately 14.3%). Tukey HSD preserves the overall false-positive threshold at 0.05 across all pairwise comparisons while retaining statistical power for equal group sizes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         6. Standards & Confidentiality Strip
+         ================================================================== -->
+    <section class="standards-strip" aria-label="Standards and confidentiality commitments">
+      <div class="container standards-grid">
+        <div class="standard-item">
+          <h3 class="standard-title">Strict Confidentiality</h3>
+          <p class="standard-desc">
+            Raw datasets, patient sheets, and unpublished drafts remain strictly private. Files are deleted upon request after project completion.
+          </p>
+        </div>
+        <div class="standard-item">
+          <h3 class="standard-title">Reproducible Rigor</h3>
+          <p class="standard-desc">
+            Transparent methods, logged assumption checks, and clear syntax outputs—never unexplained black-box tables or opaque figures.
+          </p>
+        </div>
+        <div class="standard-item">
+          <h3 class="standard-title">Deadline-Aligned</h3>
+          <p class="standard-desc">
+            Milestone check-ins are scheduled backward from your university or department submission date so revisions never pile up last minute.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         7. FAQ Section
+         ================================================================== -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div>
+          <p class="eyebrow">
+            <span class="num">05</span>
+            <span>— Frequent Questions</span>
+          </p>
+          <h2 class="section-title">Practical answers before you send your brief.</h2>
+          <p class="section-intro" style="margin-top: 1rem;">
+            Still unsure whether your project fits the scope? Send a short WhatsApp note with your deadline and guidelines.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="true"
+              aria-controls="faq-a1"
+            >
+              <span>Which statistical tools and citation styles do you support?</span>
+              <span class="faq-symbol" aria-hidden="true">&minus;</span>
+            </button>
+            <div id="faq-a1" class="faq-panel">
+              <p>
+                Data analysis is conducted in R or SPSS depending on your department&rsquo;s preference, with reproducible code or output files provided alongside Word-ready tables. Formatting follows APA 7th, Vancouver, Harvard, or your institution&rsquo;s specific thesis manual.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="faq-a2"
+            >
+              <span>How is academic integrity maintained during engagement?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a2" class="faq-panel" hidden>
+              <p>
+                Support is structured as research guidance, methodological structuring, statistical execution, and critical review. Every table, draft section, and methodological decision comes with written rationale so you remain fully informed and prepared to defend your own work.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="faq-a3"
+            >
+              <span>What should I share in my initial inquiry?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a3" class="faq-panel" hidden>
+              <p>
+                A brief summary of your research question, academic level (e.g., MSc, MD, PhD), target deadline, and any university rubric or sample table. If you already have data, sharing only the number of rows and key variables—not identifiable participant details—is enough for an initial quote.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="faq-a4"
+            >
+              <span>How are fees structured and how quickly can work begin?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a4" class="faq-panel" hidden>
+              <p>
+                Pricing is quoted as a fixed fee based on scope (dataset complexity, number of objectives, chapter length, and turnaround window) after reviewing your brief. Standard timelines run 3&ndash;7 days for focused statistical packages and 1&ndash;3 weeks for multi-chapter structuring or protocols.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="faq-a5"
+            >
+              <span>Are revisions included after supervisor feedback?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-a5" class="faq-panel" hidden>
+              <p>
+                Yes. One to two rounds of clarification or formatting revisions within the agreed objectives are included. If your supervisor introduces new research questions or additional subgroup analyses later, those are scoped and quoted cleanly beforehand.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         8. Inquiry & Consultation Section
+         ================================================================== -->
+    <section class="inquiry-section" id="inquiry">
+      <div class="container inquiry-grid">
+        <div>
+          <p class="eyebrow">
+            <span class="num">06</span>
+            <span>— Get in Touch</span>
+          </p>
+          <h2 class="section-title">Request a scoped consultation.</h2>
+          <p class="contact-lead">
+            Share your topic, guidelines, or dataset overview. You will receive a plain-language reply outlining the recommended approach, timeline, and fee.
+          </p>
+
+          <div class="response-badge">Replies typically within 24 hours</div>
+
+          <ul class="contact-details">
+            <li>
+              <span class="c-label">Direct Messaging</span>
+              <a
+                href="https://wa.me/9779765036539?text=Hi%2C%20I%20need%20guidance%20with%20my%20thesis%2Fproposal%2Fdata%20analysis."
+                class="js-wa-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Consultation Line (+977 9765036539) &rarr;
+              </a>
+            </li>
+            <li>
+              <span class="c-label">Email Desk</span>
+              <a href="mailto:drvikalpkarn@gmail.com" class="js-email-link">
+                drvikalpkarn@gmail.com
+              </a>
+            </li>
+            <li>
+              <span class="c-label">Working Hours</span>
+              <span class="c-val">Monday&ndash;Saturday &middot; 10:00&ndash;19:00 IST</span>
+            </li>
+          </ul>
+
+          <a
+            href="https://wa.me/9779765036539?text=Hi%2C%20I%20need%20guidance%20with%20my%20thesis%2Fproposal%2Fdata%20analysis."
+            class="btn btn-outline js-wa-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat on WhatsApp &rarr;
+          </a>
+
+          <div class="prep-note">
+            <strong>Before You Send Data</strong>
+            Please remove patient names, phone numbers, or institutional IDs from spreadsheets before sharing a Google Drive or OneDrive link.
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Border-Based Intake Form -->
+        <div class="form-card">
+          <div class="form-card-head">
+            <h3 class="form-card-title">Project Intake Form</h3>
+            <span class="form-card-req">* Required fields</span>
+          </div>
+
+          <form id="inquiryForm" novalidate>
+            <div class="form-row-2">
+              <div class="field" data-field="fullName">
+                <label for="fullName">Full Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  autocomplete="name"
+                  placeholder="e.g., Dr. Ananya Verma"
+                  required
+                />
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="field" data-field="contact">
+                <label for="contact">Email / WhatsApp Number <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="contact"
+                  name="contact"
+                  placeholder="name@university.edu or +977 ..."
+                  required
+                />
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field" data-field="service">
+                <label for="service">Service Needed <span class="req">*</span></label>
+                <select id="service" name="service" required>
+                  <option value="" disabled selected>Select scope of support</option>
+                  <option value="Research Proposal / Protocol">Research Proposal / Protocol</option>
+                  <option value="Thesis Structuring &amp; Review">Thesis Structuring &amp; Review</option>
+                  <option value="Statistical &amp; Data Analysis">Statistical &amp; Data Analysis</option>
+                  <option value="Full Package (Proposal + Analysis + Thesis)">Full Package</option>
+                </select>
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="field" data-field="fieldLevel">
+                <label for="fieldLevel">Academic Field / Level</label>
+                <input
+                  type="text"
+                  id="fieldLevel"
+                  name="fieldLevel"
+                  placeholder="e.g., MD Medicine, MSc, PhD"
+                />
+                <span class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field" data-field="deadline">
+              <label for="deadline">Target Deadline</label>
+              <input type="date" id="deadline" name="deadline" />
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field" data-field="description">
+              <label for="description">Brief Project Description <span class="req">*</span></label>
+              <textarea
+                id="description"
+                name="description"
+                placeholder="Summarize your topic, current stage, or dataset size. You may also paste a view-only Google Drive / OneDrive link to university guidelines or your de-identified file."
+                required
+              ></textarea>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-footer-row">
+              <p class="form-privacy">
+                Your inquiry is kept strictly confidential and is used solely to prepare your scope and quote.
+              </p>
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                Send Inquiry
+              </button>
+            </div>
+          </form>
+
+          <!-- Clean Confirmation Receipt (Shown after submit) -->
+          <div id="confirmationPanel" class="confirmation-panel" hidden tabindex="-1" role="status" aria-live="polite">
+            <div class="confirmation-kicker">Inquiry Recorded &middot; Ref. <span id="confRef">TAD-0000</span></div>
+            <h4 class="confirmation-title" id="confTitle">Thank you. Your brief has been received.</h4>
+            <p id="confNote" style="margin: 0; font-size: 0.94rem; color: var(--ink-muted); line-height: 1.6;">
+              Expect a written response outlining proposed scope, timeline, and fee typically within 24 hours. For urgent deadlines, forward this reference on WhatsApp.
+            </p>
+            <ul class="confirmation-summary" id="confSummary"></ul>
+            <div class="confirmation-actions">
+              <a
+                href="#"
+                id="confWaBtn"
+                class="btn btn-primary btn-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Follow Up on WhatsApp &rarr;
+              </a>
+              <a
+                href="#"
+                id="confEmailBtn"
+                class="btn btn-outline btn-sm"
+              >
+                Send via Email App
+              </a>
+              <button type="button" class="text-link" id="resetFormBtn" style="background: none; border-top: none; border-left: none; border-right: none; cursor: pointer;">
+                Submit another inquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       9. Minimalist Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark">Thesis &amp; Analysis Desk</span>
+        <span class="footer-copy">&copy; <span id="year">2026</span> &middot; Independent Academic Advisory</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#samples">Samples</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#inquiry">Inquiry</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       10. Floating WhatsApp Trigger
+       ==================================================================== -->
+  <a
+    href="https://wa.me/9779765036539?text=Hi%2C%20I%20need%20guidance%20with%20my%20thesis%2Fproposal%2Fdata%20analysis."
+    class="wa-float js-wa-link"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Message on WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+         Central Configuration — Update these values to go live:
+         - whatsappNumber: digits with country code, e.g. "9779765036539"
+         - email: your public advisory email address
+         - EmailJS (https://www.emailjs.com/):
+           1. Create a free account and connect Gmail (drvikalpkarn@gmail.com)
+           2. Create an email template using these variables:
+              {{reference_id}}, {{name}}, {{time}}, {{contact}}, {{reply_to}},
+              {{service}}, {{field_level}}, {{deadline}}, {{message}}
+           3. Paste your Public Key, Service ID, and Template ID below.
+         ------------------------------------------------------------------ */
+      const SITE_CONFIG = {
+        whatsappNumber: '9779765036539',
+        whatsappMessage: 'Hi, I need guidance with my thesis/proposal/data analysis.',
+        email: 'drvikalpkarn@gmail.com',
+        emailjsPublicKey: 'EUUwpX8173Fgfosfz',
+        emailjsServiceId: 'service_zobwhvj',
+        emailjsTemplateId: 'template_agicjiv'
+      };
+
+      const encodedMsg = encodeURIComponent(SITE_CONFIG.whatsappMessage);
+      const waBaseUrl = 'https://wa.me/' + SITE_CONFIG.whatsappNumber + '?text=' + encodedMsg;
+
+      document.querySelectorAll('.js-wa-link').forEach(function (el) {
+        el.setAttribute('href', waBaseUrl);
+      });
+
+      document.querySelectorAll('.js-email-link').forEach(function (el) {
+        el.setAttribute('href', 'mailto:' + SITE_CONFIG.email);
+        el.textContent = SITE_CONFIG.email;
+      });
+
+      // Keep footer year current
+      var yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      /* ------------------------------------------------------------------
+         Light / Dark Theme Toggle (persists choice; respects OS default)
+         ------------------------------------------------------------------ */
+      var themeToggle = document.getElementById('themeToggle');
+      var rootEl = document.documentElement;
+
+      function applyTheme(theme, persist) {
+        var resolved = theme === 'dark' ? 'dark' : 'light';
+        rootEl.setAttribute('data-theme', resolved);
+        if (themeToggle) {
+          var isDark = resolved === 'dark';
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+          themeToggle.setAttribute(
+            'aria-label',
+            isDark ? 'Switch to light mode' : 'Switch to dark mode'
+          );
+          themeToggle.setAttribute(
+            'title',
+            isDark ? 'Switch to light mode' : 'Switch to dark mode'
+          );
+        }
+        if (persist) {
+          try {
+            localStorage.setItem('tad-theme', resolved);
+          } catch (e) {
+            // Ignore storage errors (e.g., restricted browsing mode)
+          }
+        }
+      }
+
+      applyTheme(rootEl.getAttribute('data-theme') || 'light', false);
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          var next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next, true);
+        });
+      }
+
+      if (window.matchMedia) {
+        var colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        var handleSchemeChange = function (event) {
+          try {
+            if (!localStorage.getItem('tad-theme')) {
+              applyTheme(event.matches ? 'dark' : 'light', false);
+            }
+          } catch (e) {
+            applyTheme(event.matches ? 'dark' : 'light', false);
+          }
+        };
+        if (typeof colorSchemeQuery.addEventListener === 'function') {
+          colorSchemeQuery.addEventListener('change', handleSchemeChange);
+        } else if (typeof colorSchemeQuery.addListener === 'function') {
+          colorSchemeQuery.addListener(handleSchemeChange);
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         Header Scroll State, Reading Progress & Active Section Scrollspy
+         ------------------------------------------------------------------ */
+      var siteHeader = document.getElementById('siteHeader');
+      var scrollProgress = document.getElementById('scrollProgress');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav-link]'));
+      var trackedSections = ['services', 'process', 'samples', 'faq']
+        .map(function (id) {
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
+
+      function setActiveNav(activeId) {
+        navLinks.forEach(function (link) {
+          var isMatch = link.getAttribute('data-nav-link') === activeId;
+          link.classList.toggle('is-active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      var scrollTicking = false;
+      function updateScrollUI() {
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+        if (siteHeader) {
+          siteHeader.classList.toggle('is-scrolled', scrollY > 12);
+        }
+
+        if (scrollProgress) {
+          var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          var ratio = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+          scrollProgress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        }
+
+        var marker = scrollY + 140;
+        var currentId = '';
+        trackedSections.forEach(function (section) {
+          if (section.offsetTop <= marker) {
+            currentId = section.id;
+          }
+        });
+        setActiveNav(currentId);
+        scrollTicking = false;
+      }
+
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (!scrollTicking) {
+            window.requestAnimationFrame(updateScrollUI);
+            scrollTicking = true;
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* ------------------------------------------------------------------
+         Mobile Navigation Drawer
+         ------------------------------------------------------------------ */
+      var menuToggle = document.getElementById('menuToggle');
+      var menuToggleLabel = menuToggle ? menuToggle.querySelector('.menu-toggle-label') : null;
+      var mobileDrawer = document.getElementById('mobileDrawer');
+
+      function closeMobileMenu() {
+        if (!mobileDrawer || !menuToggle) return;
+        mobileDrawer.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        if (menuToggleLabel) {
+          menuToggleLabel.textContent = 'Menu';
+        }
+      }
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', function () {
+          var isOpen = mobileDrawer.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+          if (menuToggleLabel) {
+            menuToggleLabel.textContent = isOpen ? 'Close' : 'Menu';
+          }
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', closeMobileMenu);
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
+            closeMobileMenu();
+            menuToggle.focus();
+          }
+        });
+
+        document.addEventListener('click', function (event) {
+          if (
+            mobileDrawer.classList.contains('is-open') &&
+            siteHeader &&
+            !siteHeader.contains(event.target)
+          ) {
+            closeMobileMenu();
+          }
+        });
+
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 780 && mobileDrawer.classList.contains('is-open')) {
+            closeMobileMenu();
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Accessible Tabbed Specimen Showcase (with keyboard navigation)
+         ------------------------------------------------------------------ */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(selectedTab, focusTab) {
+        tabs.forEach(function (tab) {
+          var isSelected = tab === selectedTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+
+        panels.forEach(function (panel) {
+          var match = panel.id === selectedTab.getAttribute('aria-controls');
+          panel.hidden = !match;
+        });
+
+        if (focusTab) {
+          selectedTab.focus();
+        }
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activateTab(tab, false);
+        });
+
+        tab.addEventListener('keydown', function (event) {
+          var nextIndex = null;
+          if (event.key === 'ArrowRight') {
+            nextIndex = (index + 1) % tabs.length;
+          } else if (event.key === 'ArrowLeft') {
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+          } else if (event.key === 'Home') {
+            nextIndex = 0;
+          } else if (event.key === 'End') {
+            nextIndex = tabs.length - 1;
+          }
+
+          if (nextIndex !== null) {
+            event.preventDefault();
+            activateTab(tabs[nextIndex], true);
+          }
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         FAQ Accordion
+         ------------------------------------------------------------------ */
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var expanded = trigger.getAttribute('aria-expanded') === 'true';
+          var panelId = trigger.getAttribute('aria-controls');
+          var panel = document.getElementById(panelId);
+          var symbol = trigger.querySelector('.faq-symbol');
+
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          if (panel) {
+            panel.hidden = expanded;
+          }
+          if (symbol) {
+            symbol.textContent = expanded ? '+' : '\u2212';
+          }
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         Intake Form Validation, EmailJS Submission & Confirmation Receipt
+         ------------------------------------------------------------------ */
+      var form = document.getElementById('inquiryForm');
+      var confirmationPanel = document.getElementById('confirmationPanel');
+      var confRef = document.getElementById('confRef');
+      var confTitle = document.getElementById('confTitle');
+      var confNote = document.getElementById('confNote');
+      var confSummary = document.getElementById('confSummary');
+      var confWaBtn = document.getElementById('confWaBtn');
+      var confEmailBtn = document.getElementById('confEmailBtn');
+      var resetFormBtn = document.getElementById('resetFormBtn');
+      var submitBtn = document.getElementById('submitBtn');
+      var emailjsInitialized = false;
+
+      function isEmailJsConfigured() {
+        var vals = [
+          SITE_CONFIG.emailjsPublicKey,
+          SITE_CONFIG.emailjsServiceId,
+          SITE_CONFIG.emailjsTemplateId
+        ];
+        return vals.every(function (v) {
+          return typeof v === 'string' && v.trim() !== '' && v.indexOf('YOUR_') !== 0;
+        });
+      }
+
+      function setFieldError(fieldName, message) {
+        var wrapper = form.querySelector('[data-field="' + fieldName + '"]');
+        if (!wrapper) return;
+        var errorEl = wrapper.querySelector('.field-error');
+        if (message) {
+          wrapper.classList.add('has-error');
+          if (errorEl) errorEl.textContent = message;
+        } else {
+          wrapper.classList.remove('has-error');
+          if (errorEl) errorEl.textContent = '';
+        }
+      }
+
+      function clearAllErrors() {
+        form.querySelectorAll('.field').forEach(function (field) {
+          field.classList.remove('has-error');
+          var errorEl = field.querySelector('.field-error');
+          if (errorEl) errorEl.textContent = '';
+        });
+      }
+
+      function validateForm() {
+        clearAllErrors();
+        var valid = true;
+
+        var fullName = form.fullName.value.trim();
+        var contact = form.contact.value.trim();
+        var service = form.service.value.trim();
+        var description = form.description.value.trim();
+
+        if (fullName.length < 2) {
+          setFieldError('fullName', 'Please enter your full name.');
+          valid = false;
+        }
+
+        var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+        var isPhone = contact.replace(/[^\d]/g, '').length >= 8;
+        if (!isEmail && !isPhone) {
+          setFieldError('contact', 'Enter a valid email address or WhatsApp number.');
+          valid = false;
+        }
+
+        if (!service) {
+          setFieldError('service', 'Please select the service you need.');
+          valid = false;
+        }
+
+        if (description.length < 15) {
+          setFieldError('description', 'Please share a brief overview (at least 15 characters).');
+          valid = false;
+        }
+
+        return valid;
+      }
+
+      function generateRefId() {
+        var code = Math.floor(1000 + Math.random() * 9000);
+        return 'TAD-' + String(code);
+      }
+
+      function renderSummaryRow(label, value) {
+        var li = document.createElement('li');
+        var labelSpan = document.createElement('span');
+        labelSpan.className = 'cs-label';
+        labelSpan.textContent = label;
+
+        var valSpan = document.createElement('span');
+        valSpan.style.textAlign = 'right';
+        valSpan.textContent = value;
+
+        li.appendChild(labelSpan);
+        li.appendChild(valSpan);
+        return li;
+      }
+
+      function showConfirmation(data, refId, sentViaEmailJs) {
+        confRef.textContent = refId;
+        if (confTitle) {
+          confTitle.textContent = sentViaEmailJs
+            ? 'Thank you. Your brief has been emailed.'
+            : 'Brief prepared. Choose how to send it.';
+        }
+        if (confNote) {
+          confNote.textContent = sentViaEmailJs
+            ? 'Expect a written response outlining proposed scope, timeline, and fee typically within 24 hours. For urgent deadlines, forward this reference on WhatsApp.'
+            : 'EmailJS keys are not configured yet, so this form is in preview mode. Use WhatsApp or your email app below to send your complete brief immediately.';
+        }
+
+        confSummary.innerHTML = '';
+        confSummary.appendChild(renderSummaryRow('Name', data.fullName));
+        confSummary.appendChild(renderSummaryRow('Contact', data.contact));
+        confSummary.appendChild(renderSummaryRow('Service', data.service));
+        if (data.fieldLevel) {
+          confSummary.appendChild(renderSummaryRow('Field / Level', data.fieldLevel));
+        }
+        if (data.deadline) {
+          confSummary.appendChild(renderSummaryRow('Target Deadline', data.deadline));
+        }
+
+        var waFollowUp =
+          'Hi, I just submitted inquiry ' +
+          refId +
+          ' regarding ' +
+          data.service +
+          (data.deadline ? ' (deadline: ' + data.deadline + ')' : '') +
+          '.';
+        confWaBtn.setAttribute(
+          'href',
+          'https://wa.me/' + SITE_CONFIG.whatsappNumber + '?text=' + encodeURIComponent(waFollowUp)
+        );
+
+        if (confEmailBtn) {
+          var emailSubject = 'New Inquiry ' + refId + ' — ' + data.service;
+          var emailBody =
+            'Reference: ' + refId + '\n' +
+            'Name: ' + data.fullName + '\n' +
+            'Contact: ' + data.contact + '\n' +
+            'Service: ' + data.service + '\n' +
+            'Field / Level: ' + (data.fieldLevel || 'Not specified') + '\n' +
+            'Target Deadline: ' + (data.deadline || 'Not specified') + '\n\n' +
+            'Project Description:\n' + data.description;
+          confEmailBtn.setAttribute(
+            'href',
+            'mailto:' +
+              SITE_CONFIG.email +
+              '?subject=' +
+              encodeURIComponent(emailSubject) +
+              '&body=' +
+              encodeURIComponent(emailBody)
+          );
+          confEmailBtn.hidden = Boolean(sentViaEmailJs);
+        }
+
+        form.hidden = true;
+        confirmationPanel.hidden = false;
+        confirmationPanel.focus();
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!validateForm()) return;
+
+          var data = {
+            fullName: form.fullName.value.trim(),
+            contact: form.contact.value.trim(),
+            service: form.service.value.trim(),
+            fieldLevel: form.fieldLevel.value.trim(),
+            deadline: form.deadline.value.trim(),
+            description: form.description.value.trim()
+          };
+
+          var refId = generateRefId();
+
+          // Live submission via EmailJS (when keys are configured in SITE_CONFIG)
+          if (isEmailJsConfigured()) {
+            if (!window.emailjs || typeof window.emailjs.send !== 'function') {
+              setFieldError(
+                'description',
+                'Email service failed to load. Please check your connection or message us on WhatsApp / email directly.'
+              );
+              return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            if (!emailjsInitialized) {
+              window.emailjs.init({ publicKey: SITE_CONFIG.emailjsPublicKey });
+              emailjsInitialized = true;
+            }
+
+            var isReplyEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contact);
+            var submittedAt = new Date().toLocaleString('en-US', {
+              dateStyle: 'medium',
+              timeStyle: 'short'
+            });
+            var templateParams = {
+              to_email: SITE_CONFIG.email,
+              reference_id: refId,
+              name: data.fullName,
+              from_name: data.fullName,
+              time: submittedAt,
+              contact: data.contact,
+              reply_to: isReplyEmail ? data.contact : SITE_CONFIG.email,
+              service: data.service,
+              field_level: data.fieldLevel || 'Not specified',
+              deadline: data.deadline || 'Not specified',
+              message: data.description
+            };
+
+            window.emailjs
+              .send(
+                SITE_CONFIG.emailjsServiceId,
+                SITE_CONFIG.emailjsTemplateId,
+                templateParams
+              )
+              .then(function () {
+                showConfirmation(data, refId, true);
+              })
+              .catch(function () {
+                setFieldError(
+                  'description',
+                  'Could not send email right now. Please message directly on WhatsApp or email ' +
+                    SITE_CONFIG.email +
+                    '.'
+                );
+              })
+              .finally(function () {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Inquiry';
+              });
+          } else {
+            showConfirmation(data, refId, false);
+          }
+        });
+
+        // Clear field error on edit
+        form.querySelectorAll('input, select, textarea').forEach(function (input) {
+          input.addEventListener('input', function () {
+            setFieldError(input.name, '');
+          });
+          input.addEventListener('change', function () {
+            setFieldError(input.name, '');
+          });
+        });
+      }
+
+      if (resetFormBtn) {
+        resetFormBtn.addEventListener('click', function () {
+          form.reset();
+          clearAllErrors();
+          confirmationPanel.hidden = true;
+          form.hidden = false;
+          form.fullName.focus();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
